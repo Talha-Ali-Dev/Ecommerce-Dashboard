@@ -55,7 +55,7 @@ let newCustomersText = document.querySelector(".newCustomers");
 let averageOrderText = document.querySelector(".averageValue");
 
 // Total Revenue 
-let rev = data.orders.map((order) => {
+let rev = data.orders.filter((order) => {
 
     return {
 
@@ -183,14 +183,14 @@ recentOrders.forEach((order) => {
         <td class="px-2 py-2" colspan="2">
 
          <div class="flex justify-start items-center gap-2">
-          <div
-            class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+          <div class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
 
             ${order.icon}
 
-         </div>
+          </div>
 
-         <p> ${order.product}</p>
+          <p> ${order.product}</p>
         </div>
 
         </td>
@@ -201,12 +201,329 @@ recentOrders.forEach((order) => {
 
         <p class="px-1.5 py-1.5 ${statusStyles[order.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
          id="status">${order.status}</p>
-         
+
         </td>
 
 
     </tr>
 
     `)
+
+})
+
+// Best Selling Prods 
+let bestSellingProductstable = document.querySelector(".best-selling-product");
+
+let bestSellingProducts = rev.filter((prod) => {
+
+    if (prod.amount > 180) {
+        return prod
+    }
+
+})
+
+const best10 = bestSellingProducts.slice(0, 11)
+
+best10.forEach((best) => {
+
+    bestSellingProductstable.insertAdjacentHTML("beforeend", `
+
+        <tr class="text-fg text-sm border-b border-neutral-300">
+                                    <td class="py-2 pl-2">${best.quantity}</td>
+                                    <td class="px-2 py-2" colspan="3">
+                                        <div class="flex justify-start items-center gap-2">
+                                            <div
+                                                class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+                                                ${best.icon}
+
+                                            </div>
+                                            <p> ${best.product}</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-2 py-2">${best.customerId}</td>
+                                    <td class="px-2 py-2">$${best.amount}</td>
+                                </tr>
+
+        ` )
+
+})
+
+// All Orders 
+let allOrdersTable = document.querySelector(".all-orders-table");
+
+data.orders.forEach((order) => {
+
+    allOrdersTable.insertAdjacentHTML("beforeend", `
+    
+     <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                    <td class="py-2 pl-2">${order.orderId}</td>
+
+                                    <td class="px-2 py-2">${order.customer}</td>
+
+                                    <td class="px-2 py-2" colspan="2">
+
+                                        <div class="flex justify-start items-center gap-2">
+                                            <div
+                                                class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+                                                ${order.icon}
+
+                                            </div>
+                                            <p> ${order.product}</p>
+                                        </div>
+
+                                    </td>
+
+                                    <td class="px-2 py-2">$${order.amount}</td>
+
+                                    <td class="px-2 py-2">
+                                        <p class="px-1.5 py-1.5 ${statusStyles[order.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                            id="status">${order.status}</p>
+                                    </td>
+
+
+                                </tr>
+       
+    `)
+
+})
+
+// Orders Tab 
+let orderBtn = document.querySelectorAll(".order-btn");
+
+orderBtn.forEach((btn) => {
+
+    btn.addEventListener("click", () => {
+
+        orderBtn.forEach((b) => {
+            let target = document.getElementById(b.dataset.target);
+            target.classList.add("hidden")
+        })
+
+        let target = document.getElementById(btn.dataset.target);
+        target.classList.remove("hidden")
+    })
+
+
+})
+
+// All Orders 
+let deliveredOrdersTable = document.querySelector(".delivered-orders");
+let processingOrdersTable = document.querySelector(".processing-products-table");
+
+let pendingOrdersTable = document.querySelector(".pending-products-table");
+let cancelledOrdersTable = document.querySelector(".cancelled-products-table");
+
+// All 
+data.orders.forEach((product) => {
+
+    if (product.status === "Delivered") {
+
+        deliveredOrdersTable.insertAdjacentHTML("beforeend", `
+        
+        <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                    <td class="py-2 pl-2">${product.orderId}</td>
+
+                                    <td class="px-2 py-2">${product.customer}</td>
+
+                                    <td class="px-2 py-2" colspan="2">
+
+                                        <div class="flex justify-start items-center gap-2">
+                                            <div
+                                                class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+                                                ${product.icon}
+
+                                            </div>
+                                            <p> ${product.product}</p>
+                                        </div>
+
+                                    </td>
+
+                                    <td class="px-2 py-2">$${product.amount}</td>
+
+                                    <td class="px-2 py-2">
+                                        <p class="px-1.5 py-1.5 ${statusStyles[product.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                            id="status">${product.status}</p>
+                                    </td>
+
+
+                                </tr>
+        
+        `)
+
+    }
+
+})
+
+// Delivered 
+data.orders.forEach((product) => {
+
+    if (product.status === "Processing") {
+
+        processingOrdersTable.insertAdjacentHTML("beforeend", `
+        
+        <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                    <td class="py-2 pl-2">${product.orderId}</td>
+
+                                    <td class="px-2 py-2">${product.customer}</td>
+
+                                    <td class="px-2 py-2" colspan="2">
+
+                                        <div class="flex justify-start items-center gap-2">
+                                            <div
+                                                class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+                                                ${product.icon}
+
+                                            </div>
+                                            <p> ${product.product}</p>
+                                        </div>
+
+                                    </td>
+
+                                    <td class="px-2 py-2">$${product.amount}</td>
+
+                                    <td class="px-2 py-2">
+                                        <p class="px-1.5 py-1.5 ${statusStyles[product.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                            id="status">${product.status}</p>
+                                    </td>
+
+
+                                </tr>
+        
+        `)
+
+    }
+
+})
+
+// Pending 
+data.orders.forEach((product) => {
+
+    if (product.status === "Pending") {
+
+        pendingOrdersTable.insertAdjacentHTML("beforeend", `
+        
+        <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                    <td class="py-2 pl-2">${product.orderId}</td>
+
+                                    <td class="px-2 py-2">${product.customer}</td>
+
+                                    <td class="px-2 py-2" colspan="2">
+
+                                        <div class="flex justify-start items-center gap-2">
+                                            <div
+                                                class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+                                                ${product.icon}
+
+                                            </div>
+                                            <p> ${product.product}</p>
+                                        </div>
+
+                                    </td>
+
+                                    <td class="px-2 py-2">$${product.amount}</td>
+
+                                    <td class="px-2 py-2">
+                                        <p class="px-1.5 py-1.5 ${statusStyles[product.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                            id="status">${product.status}</p>
+                                    </td>
+
+
+                                </tr>
+        
+        `)
+
+    }
+
+})
+
+// Cancelled 
+data.orders.forEach((product) => {
+
+    if (product.status === "Cancelled") {
+
+        cancelledOrdersTable.insertAdjacentHTML("beforeend", `
+        
+        <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                    <td class="py-2 pl-2">${product.orderId}</td>
+
+                                    <td class="px-2 py-2">${product.customer}</td>
+
+                                    <td class="px-2 py-2" colspan="2">
+
+                                        <div class="flex justify-start items-center gap-2">
+                                            <div
+                                                class="size-10 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xl">
+
+                                                ${product.icon}
+
+                                            </div>
+                                            <p> ${product.product}</p>
+                                        </div>
+
+                                    </td>
+
+                                    <td class="px-2 py-2">$${product.amount}</td>
+
+                                    <td class="px-2 py-2">
+                                        <p class="px-1.5 py-1.5 ${statusStyles[product.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                            id="status">${product.status}</p>
+                                    </td>
+
+
+                                </tr>
+        
+        `)
+
+    }
+
+})
+
+
+// Products 
+let productGrid = document.querySelector(".product-grid");
+
+const productStyles = {
+    Active: "bg-success/20 text-success",
+    Low: "bg-accent-4/20 text-accent-4"
+};
+
+data.products.forEach((product) => {
+
+    productGrid.insertAdjacentHTML("beforeend", `
+        
+          <div class="bg-surface p-6 rounded-md border border-surface-border text-muted flex flex-col gap-4">
+
+                        <div
+                            class="w-full h-40 rounded-md flex justify-center items-center text-accent bg-accent-soft text-7xl">
+
+                            ${product.icon}
+
+                        </div>
+
+                        <div>
+                            <p class="text-fg text-[16px] font-bold">Aero Wireless Headphones</p>
+                            <p class="">${product.category} · ${product.stock} in stock</p>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <p class="price text-fg text-lg font-bold">$${product.price}</p>
+
+                            <p class="px-3 py-1.5 ${productStyles[product.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-sm text-center"
+                                id="status">${product.status}</p>
+                        </div>
+
+
+                    </div>
+        `)
 
 })
