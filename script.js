@@ -1,3 +1,5 @@
+// import { data } from "./data";
+
 // Dashboard Buttons 
 let dashboardBtns = document.querySelectorAll(".dash-btn");
 
@@ -29,11 +31,18 @@ modeChanger.addEventListener("click", () => {
 
     if (html.dataset.theme === "light") {
 
-        html.dataset.theme = "dark"
+        html.dataset.theme = "dark";
+
+        lightIcon.classList.remove("hidden")
+        darkIcon.classList.add("hidden")
 
     }
     else {
-        html.dataset.theme = "light"
+        html.dataset.theme = "light";
+
+        lightIcon.classList.add("hidden")
+        darkIcon.classList.remove("hidden")
+
     }
 
 })
