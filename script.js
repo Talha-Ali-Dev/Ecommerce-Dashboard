@@ -753,6 +753,24 @@ discountTable.innerHTML = data.discountCodes.map((discount) => {
                                             id="status">${discount.status}</p>
                                     </td>
 
+                                    <td> 
+                                    
+                                    <label class="relative inline-flex w-12 h-6 cursor-pointer">
+
+                                    <input type="checkbox" class="peer sr-only">
+
+                                    <!-- Background -->
+                                    <span
+                                        class="absolute inset-0 rounded-full bg-[#7882c82e] peer-checked:bg-accent transition-colors duration-300"></span>
+
+                                    <!-- White Circle -->
+                                    <span
+                                        class="absolute left-1 top-1 size-4 bg-white rounded-full transition-transform duration-300 ease-in-out peer-checked:translate-x-6"></span>
+
+                                </label>
+
+                                    </td>
+
 
                                 </tr>
 
