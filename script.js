@@ -491,10 +491,12 @@ data.orders.forEach((product) => {
 
 // Products 
 let productGrid = document.querySelector(".product-grid");
+let allCustomersTable = document.querySelector(".all-customers-table");
 
 const productStyles = {
     Active: "bg-success/20 text-success",
-    Low: "bg-accent-4/20 text-accent-4"
+    Low: "bg-accent-4/20 text-accent-4",
+    Pending: "bg-accent-2/20 text-accent-2"
 };
 
 data.products.forEach((product) => {
@@ -511,19 +513,63 @@ data.products.forEach((product) => {
                         </div>
 
                         <div>
+
                             <p class="text-fg text-[16px] font-bold">Aero Wireless Headphones</p>
                             <p class="">${product.category} · ${product.stock} in stock</p>
+                            
                         </div>
 
                         <div class="flex justify-between items-center">
+
                             <p class="price text-fg text-lg font-bold">$${product.price}</p>
 
                             <p class="px-3 py-1.5 ${productStyles[product.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-sm text-center"
                                 id="status">${product.status}</p>
+
                         </div>
 
+                </div>
 
-                    </div>
+        `)
+
+})
+
+// Customers 
+data.customers.forEach((customer) => {
+
+    allCustomersTable.insertAdjacentHTML("beforeend", `
+        
+        <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                <td class="px-2 py-2" colspan="2">
+
+                                    <div class="flex justify-start items-center gap-2">
+                                        <div
+                                            class="size-8 rounded-md flex justify-center items-center text-accent bg-accent-soft text-xs font-bold">
+
+                                            ${customer.initials}
+
+                                        </div>
+                                        <p> ${customer.name}</p>
+                                    </div>
+
+                                </td>
+
+                                <td class="py-2 pl-2" colspan="2">${customer.email}</td>
+
+
+                                <td class="px-2 py-2">${customer.orders}</td>
+
+                                <td class="px-2 py-2">$${customer.totalSpent}</td>
+
+                                <td class="px-2 py-2">
+                                    <p class="px-1.5 py-1.5 ${productStyles[customer.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                        id="status">${customer.status}</p>
+                                </td>
+
+
+                            </tr>
+        
         `)
 
 })
