@@ -573,3 +573,47 @@ data.customers.forEach((customer) => {
         `)
 
 })
+
+// Total Customers 
+let totalCustomers = document.querySelector(".totalCustomers");
+let totalPageViews = document.querySelector(".totalPageViews");
+
+let uniqueVisitors = document.querySelector(".uniqueVisitors");
+let conversionRate = document.querySelector(".conversionRate");
+
+let cartAbandon = document.querySelector(".cartAbandon");
+
+let allCustomers = data.customers.length;
+
+totalCustomers.innerText = allCustomers;
+
+let analytics = data.analytics
+
+analytics.kpis.filter((kpi) => {
+
+    if (kpi.key === "pageViews") {
+
+        totalPageViews.innerText = kpi.display
+
+    }
+
+    if (kpi.key === "uniqueVisitors") {
+
+        uniqueVisitors.innerText = kpi.display
+
+    }
+
+    if (kpi.key === "conversionRate") {
+
+        conversionRate.innerText = kpi.display
+
+    }
+
+    if (kpi.key === "cartAbandon") {
+
+        cartAbandon.innerText = kpi.display
+
+    }
+
+})
+
