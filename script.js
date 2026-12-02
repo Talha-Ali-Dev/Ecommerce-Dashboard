@@ -728,3 +728,34 @@ marketingCampaignGrid.innerHTML = data.marketingCampaigns.map((campaign) => {
 `
 }).join("");
 
+// Discounts 
+let discountTable = document.querySelector(".discount-table");
+
+discountTable.innerHTML = data.discountCodes.map((discount) => {
+
+    return `
+    
+    <tr class="text-fg text-sm border-b border-neutral-300">
+
+                                    <td class="py-2 pl-2 text-fg font-bold" colspan="2">${discount.code}</td>
+
+
+                                    <td class="px-2 py-2" colspan="2">
+
+                                        <p>${discount.value}% off</p>
+
+                                    </td>
+
+                                    <td class="px-2 py-2">${discount.timesUsed}</td>
+
+                                    <td class="px-2 py-2 flex justify-start items-start">
+                                        <p class="px-4 py-1.5 ${campaignStatusStyles[discount.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                            id="status">${discount.status}</p>
+                                    </td>
+
+
+                                </tr>
+
+    `
+
+}).join("")
