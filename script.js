@@ -656,3 +656,30 @@ function renderSalesChart(quarterlySales) {
 renderSalesChart(quarterlySales);
 
 // Top Countries Grid 
+let topCountriesBlock = document.querySelector(".top-countries-grid");
+
+topCountriesBlock.innerHTML = data.analytics.topCountries.map((top) => {
+
+    return `
+    
+    <div class="grid grid-cols-8 justify-between items-center mt-4">
+
+                            <div class="col-span-2">
+                                <p class="text-sm">${top.country}</p>
+                            </div>
+
+                            <div class="w-full flex-1 flex gap-4 justify-center items-center col-span-6">
+
+                                <div class="h-2 bg-accent-soft rounded-md w-full">
+                                    <div class="h-full bg-accent-2" style="width: ${top.percentage}%;"></div>
+                                </div>
+                                <P class="text-sm text-fg font-medium">${top.percentage}%</P>
+                            </div>
+
+                        </div>
+    
+    `
+
+}).join("")
+
+
