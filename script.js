@@ -617,3 +617,42 @@ analytics.kpis.filter((kpi) => {
 
 })
 
+// Total Customers 
+let barChartWeekly = document.querySelector(".bar-chart-weekly");
+
+let quarterlySales = data.analytics.salesByWeek.Quarterly;
+
+function renderSalesChart(quarterlySales) {
+
+    const maxRevenue = Math.max(
+
+        ...quarterlySales.map((sale) => {
+
+            return sale.revenue;
+
+        })
+    )
+
+    barChartWeekly.innerHTML = quarterlySales.map((item) => {
+
+        const barHeight = (item.revenue / maxRevenue) * 100;
+
+        return `
+        
+            <div class="flex flex-col gap-4 items-center justify-end">
+
+                <div class="bar w-10 bg-accent rounded-md" style="height: ${barHeight}%"></div>
+
+                 <p>${item.week}</p>
+
+            </div>
+
+        `
+
+    }).join("")
+
+}
+
+renderSalesChart(quarterlySales);
+
+// Top Countries Grid 
