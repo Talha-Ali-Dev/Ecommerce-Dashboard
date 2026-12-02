@@ -683,3 +683,48 @@ topCountriesBlock.innerHTML = data.analytics.topCountries.map((top) => {
 }).join("")
 
 
+// Marketing Campaigns Grid 
+const campaignStatusStyles = {
+    Active: "bg-success/20 text-success",
+    Paused: "bg-accent-4/20 text-accent-4",
+    Expired: "bg-accent-4/20 text-accent-4",
+    Draft: "bg-accent-2/20 text-accent-2",
+    Scheduled: "bg-accent-3/20 text-accent-3",
+    Completed: "bg-success/20 text-success"
+};
+
+let marketingCampaignGrid = document.querySelector(".marketing-campaigns-grid");
+
+marketingCampaignGrid.innerHTML = data.marketingCampaigns.map((campaign) => {
+
+    return `
+<div class="bg-surface p-6 rounded-md border border-surface-border text-muted flex flex-col gap-2">
+
+                        <div class="flex justify-between">
+
+                            <div>
+
+                                <h3 class="totalRevenue font-bold text-fg">${campaign.name}</h3>
+                                <p class="text-xs">${campaign.channel}</p>
+
+                            </div>
+
+                            <div>
+                                <p class="px-3 py-1.5 ${campaignStatusStyles[campaign.status] || "bg-neutral-200 text-neutral-600"} rounded-md font-semibold text-xs text-center"
+                                    id="status">${campaign.status}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="w-full flex-col flex gap-2 justify-center items-start mt-2">
+
+                            <div class="h-2 bg-accent-soft rounded-md w-full">
+                                <div class="h-full bg-linear-to-r from-accent to-accent-2" style="width: ${campaign.budgetUsedPercent}%"></div>
+                            </div>
+                            <P class="text-sm text-muted">${campaign.budgetUsedPercent}% of budget used</P>
+                        </div>
+
+                    </div>
+`
+}).join("");
+
